@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jeremiah Nyaga Polytechnic eLearning</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* ...existing CSS unchanged... */
+    html,body { height:100%; }
+    body {
+      font-family: Arial, sans-serif;
+      margin:0;
+      display:flex;
+      height:100vh;
+      overflow:hidden;
+      background: linear-gradient(-45deg, #003366, #0055aa, #0073e6, #00bfff);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+      position: relative;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    #particles {
+      position: fixed;
+      top:0; left:0; right:0; bottom:0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .layout {
+      display: flex;
+      flex:1;
+      background:rgba(255,255,255,0.90);
+      backdrop-filter: blur(8px);
+      border-radius:12px;
+      margin:1rem;
+      overflow:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+      z-index: 1;
+      min-height: calc(100vh - 2rem);
+    }
+    nav {
+      background:#002244;
+      color:#fff;
+      padding:1rem;
+      display:flex;
+      flex-direction:column;
+      gap:.8rem;
+      min-width: 200px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    nav button {
+      padding:.8rem 1rem;
+      border:none;
+      cursor:pointer;
+      border-radius:5px;
+      background:transparent;
+      color:#fff;
+      text-align:left;
+      transition:0.25s;
+      font-size:1rem;
+    }
+    nav button:hover { background:#0055aa; transform: translateX(4px); }
+    nav button.active { background:#0073e6; font-weight:bold; box-shadow: inset 0 0 8px rgba(255,255,255,0.06); }
+    .content {
+      flex: 1;
+      padding: 1.5rem 2rem;
+      overflow-y:auto;
+      max-height: calc(100vh - 3rem);
+    }
+    section { display:none; padding:1rem 0; }
+    section .hero { margin-bottom:1.25rem; }
+    .active { display:block; }
+    input, select, textarea {
+      width:100%;
+      padding:.6rem;
+      margin:.5rem 0;
+      border:1px solid #ccc;
+      border-radius:5px;
+      font-size:1rem;
+      box-sizing:border-box;
+    }
+    .btn {
+      background:#004080;
+      color:#fff;
+      border:none;
+      padding:.7rem 1.2rem;
+      border-radius:6px;
+      cursor:pointer;
+      transition:0.25s;
+      font-size:1rem;
+    }
+    .btn:hover { background:#0073e6; transform: translateY(-2px); }
+    .error { color:red; }
+    .success { color:green; }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1350&q=80') no-repeat center/cover;
+      padding:2.5rem 1rem;
+      border-radius:12px;
+      color:white;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after {
+      content:"";
+      position:absolute;
+      top:0; left:0; right:0; bottom:0;
+      background:linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35));
+      border-radius:12px;
+    }
+    .hero h2, .hero p {
+      position:relative;
+      z-index:2;
+      margin:0;
+    }
+    .hero h2 { font-size:2rem; margin-bottom:.25rem; letter-spacing:0.5px; }
+    .hero p { font-size:1rem; opacity:0.95; }
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+      gap:1.2rem;
+      margin-top:1rem;
+    }
+    .card {
+      background:#fff;
+      padding:1.2rem;
+      border-radius:12px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.08);
+      transition:.3s;
+      text-align:center;
+      border-left:6px solid transparent;
+    }
+    .card:hover {
+      transform:scale(1.04);
+      box-shadow:0 10px 30px rgba(0,0,0,0.16);
+      border-left-color:#0073e6;
+    }
+    .card h3 { margin:0 0 .5rem 0; color:#003366; font-size:1.15rem; }
+    .card p { font-size:.95rem; color:#555; margin:0; }
+    .courses-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:1rem; margin-top:1rem; }
+    .course-card {
+      background:#fff;
+      border-radius:10px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+      overflow:hidden;
+      transition:.25s;
+    }
+    .course-card:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.18); }
+    .course-card img { width:100%; height:140px; object-fit:cover; display:block; }
+    .course-content { padding:1rem; }
+    .course-content h4 { margin:.3rem 0; color:#004080; }
+    .tabs { display:flex; gap:1rem; border-bottom:2px solid #eee; margin-bottom:1rem; flex-wrap:wrap; }
+    .tab { padding:.6rem 1rem; cursor:pointer; border-radius:6px 6px 0 0; background:#f4f4f6; transition:.2s; }
+    .tab.active { background:#004080; color:#fff; }
+    .tab:hover { transform: translateY(-2px); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+    .lecturer-card {
+      background:#fff;
+      padding:1rem;
+      border-radius:10px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom:1rem;
+    }
+    .lecturer-card h4 { margin:.2rem 0; color:#004080; }
+  </style>
+</head>
+<body>
+  <!-- Particle canvas -->
+  <canvas id="particles"></canvas>
+
+  <div class="layout" role="main">
+    <!-- Sidebar -->
+    <nav aria-label="Main navigation" id="main-nav" style="display:none;">
+      <button onclick="showSection('dashboard', this)">Dashboard</button>
+      <button onclick="showSection('courses', this)">Courses</button>
+      <button onclick="showSection('lecturer', this)">Lecturer Panel</button>
+      <button onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="content">
+      <!-- Login -->
+      <section id="login" aria-labelledby="login-heading">
+        <div class="hero" aria-hidden="true">
+          <h2 id="login-heading">Welcome Back</h2>
+          <p>Login to continue your learning journey 🚀</p>
+        </div>
+        <h2>Login</h2>
+        <form id="loginForm">
+          <input type="text" name="email" placeholder="Email" required />
+          <input type="password" name="password" placeholder="Password" required />
+          <button class="btn" type="submit">Login</button>
+        </form>
+        <p id="login-error" class="error" aria-live="polite"></p>
+        <p>Don't have an account? <a href="#" onclick="showSection('register')">Register here</a></p>
+      </section>
+
+      <!-- Register -->
+      <section id="register" aria-labelledby="register-heading">
+        <div class="hero" aria-hidden="true">
+          <h2 id="register-heading">Join Jeremiah Nyaga eLearning</h2>
+          <p>Create an account and start exploring today 🌟</p>
+        </div>
+        <h2>Register</h2>
+        <form id="registerForm">
+          <input type="text" name="name" placeholder="Full Name" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="password" name="password" placeholder="Password" required />
+          <select name="role">
+            <option value="student">Student</option>
+            <option value="lecturer">Lecturer</option>
+          </select>
+          <button class="btn" type="submit">Register</button>
+        </form>
+        <p id="register-error" class="error" aria-live="polite"></p>
+        <p>Already have an account? <a href="#" onclick="showSection('login')">Login here</a></p>
+      </section>
+
+      <!-- Dashboard -->
+      <section id="dashboard" aria-labelledby="dashboard-heading">
+        <div class="hero" aria-hidden="true">
+          <h2 id="dashboard-heading">Jeremiah Nyaga Polytechnic</h2>
+          <p>Empowering students with world-class eLearning</p>
+        </div>
+        <p id="welcome" style="font-size:1.1rem; font-weight:600; color:#003366;"></p>
+        <div class="cards" aria-live="polite">
+          <div class="card"><h3>🌍 Global Learning</h3><p>Study anywhere, anytime.</p></div>
+          <div class="card"><h3>📚 Quality Courses</h3><p>Tailored for career success.</p></div>
+          <div class="card"><h3>👨‍🏫 Expert Lecturers</h3><p>Guidance from professionals.</p></div>
+          <div class="card"><h3>🚀 Student Growth</h3><p>Track progress easily.</p></div>
+        </div>
+        <div id="student-dashboard"></div>
+        <div id="lecturer-dashboard"></div>
+      </section>
+
+      <!-- Courses -->
+      <section id="courses" aria-labelledby="courses-heading">
+        <h2 id="courses-heading">Available Courses</h2>
+        <div id="course-list" class="courses-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- Lecturer Panel -->
+      <section id="lecturer" aria-labelledby="lecturer-heading">
+        <h2 id="lecturer-heading">Lecturer Panel</h2>
+        <div class="tabs" role="tablist" aria-label="Lecturer tabs">
+          <div class="tab active" role="tab" tabindex="0" onclick="switchTab('tab-courses', this)">Courses</div>
+          <div class="tab" role="tab" tabindex="0" onclick="switchTab('tab-uploads', this)">Uploads</div>
+          <div class="tab" role="tab" tabindex="0" onclick="switchTab('tab-quizzes', this)">Quizzes</div>
+          <div class="tab" role="tab" tabindex="0" onclick="switchTab('tab-students', this)">Students</div>
+        </div>
+        <div id="tab-courses" class="tab-content active" role="tabpanel">
+          <div class="lecturer-card">
+            <h3>Create New Course</h3>
+            <form id="createCourseForm">
+              <input type="text" name="title" placeholder="Course Title" required />
+              <textarea name="description" placeholder="Course Description"></textarea>
+              <button class="btn" type="submit">Create Course</button>
+            </form>
+          </div>
+        </div>
+        <div id="tab-uploads" class="tab-content" role="tabpanel">
+          <div class="lecturer-card">
+            <h3>Upload Course Material</h3>
+            <form id="uploadMaterialForm">
+              <input type="text" name="course_id" placeholder="Course ID" required />
+              <input type="text" name="title" placeholder="Material Title" required />
+              <input type="url" name="link" placeholder="Resource Link" />
+              <button class="btn" type="submit">Upload</button>
+            </form>
+          </div>
+        </div>
+        <div id="tab-quizzes" class="tab-content" role="tabpanel">
+          <div class="lecturer-card">
+            <h3>Create Quiz</h3>
+            <form id="createQuizForm">
+              <input type="text" name="course_id" placeholder="Course ID" required />
+              <input type="text" name="question" placeholder="Question" required />
+              <input type="text" name="options" placeholder="Options (comma separated)" required />
+              <input type="text" name="answer" placeholder="Correct Answer" required />
+              <button class="btn" type="submit">Create Quiz</button>
+            </form>
+          </div>
+        </div>
+        <div id="tab-students" class="tab-content" role="tabpanel">
+          <div class="lecturer-card">
+            <h3>Manage Students & Assignments</h3>
+            <div id="lecturer-students"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "http://localhost:5000";
+    let token = localStorage.getItem("access_token") || null;
+    let currentUser = JSON.parse(localStorage.getItem("user") || "{}");
+
+    function updateNavVisibility() {
+      const nav = document.getElementById("main-nav");
+      if (token && currentUser && currentUser.email) {
+        nav.style.display = "flex";
+      } else {
+        nav.style.display = "none";
+      }
+    }
+
+    function showSection(id, btn) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      const el = document.getElementById(id);
+      if (el) el.classList.add("active");
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      if (id === "dashboard") loadDashboard();
+      if (id === "courses") loadCourses();
+      if (id === "lecturer") loadLecturerData();
+    }
+
+    function logout() {
+      token = null;
+      currentUser = {};
+      localStorage.clear();
+      updateNavVisibility();
+      showSection("login");
+    }
+
+    function switchTab(tabId, el) {
+      document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      const tab = document.getElementById(tabId);
+      if (tab) tab.classList.add("active");
+      if (el) el.classList.add("active");
+    }
+
+    // --- AUTH ---
+    document.getElementById("loginForm").onsubmit = async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        email: form.email.value,
+        password: form.password.value
+      };
+      try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.msg || "Login failed");
+        token = result.access_token;
+        currentUser = result.user;
+        localStorage.setItem("access_token", token);
+        localStorage.setItem("user", JSON.stringify(currentUser));
+        document.getElementById("login-error").textContent = "";
+        updateNavVisibility();
+        showSection("dashboard", document.querySelector("#main-nav button"));
+      } catch (err) {
+        document.getElementById("login-error").textContent = err.message;
+      }
+    };
+
+    document.getElementById("registerForm").onsubmit = async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        password: form.password.value,
+        role: form.role.value
+      };
+      try {
+        const res = await fetch(`${API_BASE}/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.msg || "Registration failed");
+        document.getElementById("register-error").textContent = "Registration successful! Please login.";
+        showSection("login");
+      } catch (err) {
+        document.getElementById("register-error").textContent = err.message;
+      }
+    };
+
+    // --- DASHBOARD ---
+    async function loadDashboard() {
+      document.getElementById("welcome").textContent = `Hello, ${currentUser?.name || "Guest"}! Ready to learn today?`;
+    }
+
+    // --- COURSES ---
+    async function loadCourses() {
+      const container = document.getElementById("course-list");
+      container.innerHTML = "Loading...";
+      try {
+        const res = await fetch(`${API_BASE}/courses`);
+        const courses = await res.json();
+        if (!Array.isArray(courses) || courses.length === 0) {
+          container.innerHTML = "<div style='padding:1rem;background:#fff;border-radius:8px;'>No courses available.</div>";
+          return;
+        }
+        container.innerHTML = "";
+        courses.forEach(course => {
+          const div = document.createElement("div");
+          div.className = "course-card";
+          div.innerHTML = `
+            <div class="course-content">
+              <h4>${course.title}</h4>
+              <p>${course.description || ""}</p>
+              ${currentUser.role === "student" ? `<button class="btn" onclick="enrollCourse(${course.id})">Enroll</button>` : ""}
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      } catch (err) {
+        container.innerHTML = "<div style='color:red'>Failed to load courses.</div>";
+      }
+    }
+
+    window.enrollCourse = async function(courseId) {
+      if (!token) return alert("Please login as student.");
+      try {
+        const res = await fetch(`${API_BASE}/courses/${courseId}/enroll`, {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + token }
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.msg || "Enroll failed");
+        alert("Enrolled successfully!");
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    // --- LECTURER PANEL ---
+    async function loadLecturerData() {
+      try {
+        const res = await fetch(`${API_BASE}/lecturer/students`, {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        const students = await res.json();
+        const container = document.getElementById("lecturer-students");
+        if (!Array.isArray(students) || students.length === 0) {
+          container.innerHTML = "<p>No students enrolled yet.</p>";
+          return;
+        }
+        container.innerHTML = students.map(s =>
+          `<div>
+            <b>${s.student_name}</b> - ${s.course_title} (Course ID: ${s.course_id})
+          </div>`
+        ).join("");
+      } catch (err) {
+        document.getElementById("lecturer-students").innerHTML = "<p style='color:red'>Failed to load students.</p>";
+      }
+    }
+
+    // --- LECTURER FORMS ---
+    document.getElementById("createCourseForm").onsubmit = async function(e) {
+      e.preventDefault();
+      if (!token) return alert("Please login as lecturer.");
+      const form = e.target;
+      const data = {
+        title: form.title.value,
+        description: form.description.value
+      };
+      try {
+        const res = await fetch(`${API_BASE}/courses`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.msg || "Failed to create course");
+        alert("Course created!");
+        form.reset();
+        loadCourses();
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    document.getElementById("uploadMaterialForm").onsubmit = async function(e) {
+      e.preventDefault();
+      if (!token) return alert("Please login as lecturer.");
+      const form = e.target;
+      const data = {
+        course_id: form.course_id.value,
+        title: form.title.value,
+        link: form.link.value
+      };
+      try {
+        const res = await fetch(`${API_BASE}/lecturer/materials`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.msg || "Failed to upload material");
+        alert("Material uploaded!");
+        form.reset();
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    document.getElementById("createQuizForm").onsubmit = async function(e) {
+      e.preventDefault();
+      if (!token) return alert("Please login as lecturer.");
+      const form = e.target;
+      const data = {
+        course_id: form.course_id.value,
+        question: form.question.value,
+        options: form.options.value,
+        answer: form.answer.value
+      };
+      try {
+        const res = await fetch(`${API_BASE}/lecturer/quizzes`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.msg || "Failed to create quiz");
+        alert("Quiz created!");
+        form.reset();
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    // --- INITIALIZATION ---
+    function showAuthOnly() {
+      // Hide all nav and sections except login/register
+      document.getElementById("main-nav").style.display = "none";
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      showSection("login");
+    }
+
+    function showApp() {
+      updateNavVisibility();
+      showSection("dashboard", document.querySelector("#main-nav button"));
+    }
+
+    // On load, check if logged in
+    window.onload = function() {
+      updateNavVisibility();
+      if (token && currentUser && currentUser.email) {
+        showApp();
+      } else {
+        showAuthOnly();
+      }
+    };
+
+    // --- Particle animation code unchanged ---
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    const PARTICLE_COUNT = 80;
+    const LINK_DISTANCE = 120;
+    const MOUSE_RADIUS = 120;
+    const mouse = { x: null, y: null, active: false };
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    });
+    window.addEventListener("mouseleave", () => {
+      mouse.x = null;
+      mouse.y = null;
+      mouse.active = false;
+    });
+    window.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      mouse.x = t.clientX; mouse.y = t.clientY; mouse.active = true;
+    }, {passive:true});
+    window.addEventListener("touchmove", (e) => {
+      const t = e.touches[0];
+      mouse.x = t.clientX; mouse.y = t.clientY; mouse.active = true;
+    }, {passive:true});
+    window.addEventListener("touchend", () => { mouse.x = null; mouse.y = null; mouse.active = false; });
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width / (window.devicePixelRatio || 1);
+        this.y = Math.random() * canvas.height / (window.devicePixelRatio || 1);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 0.6 + 0.1;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.size = Math.random() * 2.6 + 0.6;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < -10) this.x = canvas.width + 10;
+        if (this.x > canvas.width + 10) this.x = -10;
+        if (this.y < -10) this.y = canvas.height + 10;
+        if (this.y > canvas.height + 10) this.y = -10;
+        if (mouse.active && mouse.x !== null && mouse.y !== null) {
+          const dx = this.x - mouse.x;
+          const dy = this.y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < MOUSE_RADIUS && dist > 0.1) {
+            const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
+            const repelStrength = 2.5;
+            this.vx += (dx / dist) * force * repelStrength;
+            this.vy += (dy / dist) * force * repelStrength;
+            const maxV = 3;
+            this.vx = Math.max(-maxV, Math.min(maxV, this.vx));
+            this.vy = Math.max(-maxV, Math.min(maxV, this.vy));
+          }
+        }
+        this.vx *= 0.985;
+        this.vy *= 0.985;
+      }
+      draw() {
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+    }
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        const p1 = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p1.x - p2.x;
+          const dy = p1.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < LINK_DISTANCE) {
+            const alpha = 1 - dist / LINK_DISTANCE;
+            ctx.strokeStyle = `rgba(255,255,255,${0.12 * alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+        if (mouse.active && mouse.x !== null && mouse.y !== null) {
+          const dxm = p1.x - mouse.x;
+          const dym = p1.y - mouse.y;
+          const distm = Math.sqrt(dxm * dxm + dym * dym);
+          if (distm < LINK_DISTANCE) {
+            const alphaM = 1 - distm / LINK_DISTANCE;
+            ctx.strokeStyle = `rgba(255,255,255,${0.08 * alphaM})`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let p of particles) {
+        p.update();
+        p.draw();
+      }
+      drawConnections();
+      requestAnimationFrame(animate);
+    }
+    initParticles();
+    animate();
+    let resizeTimeout = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        resizeCanvas();
+        initParticles();
+      }, 120);
+    });
+  </script>
+</body>
+</html>
